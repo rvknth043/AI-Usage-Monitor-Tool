@@ -1,0 +1,65 @@
+<Window x:Class="AIUsageTracker.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:AIUsageTracker.ViewModels"
+        xmlns:views="clr-namespace:AIUsageTracker.Views"
+        xmlns:controls="clr-namespace:AIUsageTracker.Controls"
+        Title="AI Usage Tracker" MinWidth="1000" MinHeight="650">
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <views:DashboardView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SurfaceBreakdownViewModel}">
+            <views:SurfaceBreakdownView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:LogViewModel}">
+            <views:LogView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ConfigurationViewModel}">
+            <views:ConfigurationView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+            <views:SettingsView />
+        </DataTemplate>
+    </Window.Resources>
+    <Grid Background="{StaticResource BackgroundBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="34" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.RowSpan="2" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0" Padding="16">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBlock Text="AI Usage" FontSize="22" FontWeight="SemiBold" />
+                    <TextBlock Text="Precision Monitor" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,24" />
+                    <Button Style="{StaticResource NavButton}" Command="{Binding ShowDashboardCommand}" Content="D  Dashboard" />
+                    <Button Style="{StaticResource NavButton}" Command="{Binding ShowSurfaceCommand}" Content="S  Surface Breakdown" />
+                    <Button Style="{StaticResource NavButton}" Command="{Binding ShowLogCommand}" Content="L  Event Log" />
+                    <Button Style="{StaticResource NavButton}" Command="{Binding ShowConfigurationCommand}" Content="C  Configuration" />
+                    <Button Style="{StaticResource NavButton}" Command="{Binding ShowSettingsCommand}" Content="T  Settings" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <ContentControl Grid.Column="1" Content="{Binding CurrentViewModel}" />
+
+        <Border Grid.Column="1" Grid.Row="1" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="12,0">
+            <DockPanel LastChildFill="False">
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <controls:PulsingDot Margin="0,0,8,0" />
+                    <TextBlock Text="{Binding PythonStatus}" Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBlock Text=" | Mode: " Foreground="{StaticResource TextSecondaryBrush}" Margin="16,0,0,0" />
+                    <TextBlock Text="{Binding ActiveMode}" />
+                    <TextBlock Text=" | Events today: " Foreground="{StaticResource TextSecondaryBrush}" Margin="16,0,0,0" />
+                    <TextBlock Text="{Binding EventsToday}" />
+                </StackPanel>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding LastEventText}" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,5 @@
+<UserControl x:Class="AIUsageTracker.Controls.PulsingDot"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Ellipse Width="10" Height="10" Fill="#10B981" />
+</UserControl>

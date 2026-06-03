@@ -1,0 +1,52 @@
+<UserControl x:Class="AIUsageTracker.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer Margin="18">
+        <StackPanel>
+            <UniformGrid Columns="2">
+                <Border Style="{StaticResource PanelBorder}">
+                    <StackPanel>
+                        <TextBlock Text="Interval Polling" FontSize="18" FontWeight="SemiBold" />
+                        <TextBlock Text="Capture every N seconds." Foreground="{StaticResource TextSecondaryBrush}" Margin="0,8,0,12" />
+                        <Slider Minimum="2" Maximum="60" Value="{Binding IntervalSeconds}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource PanelBorder}">
+                    <StackPanel>
+                        <TextBlock Text="Focus Events" FontSize="18" FontWeight="SemiBold" />
+                        <TextBlock Text="Capture on focus changes. Lower latency, higher UIA volume." Foreground="{StaticResource TextSecondaryBrush}" Margin="0,8,0,12" />
+                        <RadioButton Content="Interval mode" IsChecked="{Binding IsIntervalMode}" Margin="0,6,0,0" />
+                        <RadioButton Content="Focus event mode" IsChecked="{Binding IsFocusEventMode}" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+            <Border Style="{StaticResource PanelBorder}">
+                <StackPanel>
+                    <TextBlock Text="Surface Toggles" FontSize="18" FontWeight="SemiBold" />
+                    <CheckBox Content="Track Browser AI" IsChecked="{Binding Settings.EnableBrowserTracking}" Margin="0,12,0,0" />
+                    <CheckBox Content="Track Office 365 Copilot" IsChecked="{Binding Settings.EnableOfficeTracking}" />
+                    <CheckBox Content="Track Teams Copilot" IsChecked="{Binding Settings.EnableTeamsTracking}" />
+                    <CheckBox Content="Track IDE AI Assistants" IsChecked="{Binding Settings.EnableIDETracking}" />
+                    <CheckBox Content="Track Desktop AI Apps" IsChecked="{Binding Settings.EnableDesktopAITracking}" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource PanelBorder}">
+                <StackPanel>
+                    <TextBlock Text="Python Integration" FontSize="18" FontWeight="SemiBold" />
+                    <TextBlock Text="Python executable path" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,12,0,6" />
+                    <TextBox Text="{Binding Settings.PythonPath, UpdateSourceTrigger=PropertyChanged}" Background="{StaticResource SurfaceBrush}" Foreground="{StaticResource TextPrimaryBrush}" BorderBrush="{StaticResource BorderBrush}" Padding="8" />
+                    <Button Content="Restart Python Script" Command="{Binding RestartPythonCommand}" Width="180" HorizontalAlignment="Left" Margin="0,12,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource PanelBorder}">
+                <StackPanel>
+                    <TextBlock Text="System" FontSize="18" FontWeight="SemiBold" />
+                    <CheckBox Content="Start minimized" IsChecked="{Binding Settings.StartMinimized}" Margin="0,12,0,0" />
+                    <CheckBox Content="Start on Windows boot" IsChecked="{Binding Settings.StartOnBoot}" />
+                    <CheckBox Content="Minimize to tray on close" IsChecked="{Binding Settings.MinimizeToTray}" />
+                    <Button Content="Save Settings" Command="{Binding SaveCommand}" Width="140" HorizontalAlignment="Left" Margin="0,12,0,0" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

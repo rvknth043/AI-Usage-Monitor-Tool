@@ -1,0 +1,79 @@
+<Window x:Class="UIInspector.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="UI Inspector"
+        Width="1180"
+        Height="720"
+        MinWidth="900"
+        MinHeight="560">
+    <Grid Background="#F4F6FA">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="150" />
+        </Grid.RowDefinitions>
+
+        <Border Background="#1E293B" Padding="16">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock Text="UI Inspector" Foreground="White" FontSize="24" FontWeight="SemiBold" />
+                    <TextBlock Text="Press Ctrl to capture focus, or enable mouse mode and hover a control before pressing Ctrl" Foreground="#CBD5E1" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Status:" Foreground="#CBD5E1" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBlock x:Name="StatusText" Text="Stopped" Foreground="White" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,18,0" />
+                    <CheckBox x:Name="MouseModeCheckBox" Content="Mouse coordinates" Foreground="White" VerticalAlignment="Center" Margin="0,0,14,0" />
+                    <Button x:Name="StartButton" Content="Start Inspecting" Width="130" Height="32" Click="StartButton_Click" Margin="0,0,8,0" />
+                    <Button x:Name="StopButton" Content="Stop" Width="80" Height="32" Click="StopButton_Click" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <DataGrid x:Name="CaptureGrid"
+                  Grid.Row="1"
+                  Margin="12"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  ItemsSource="{Binding Captures}"
+                  SelectionChanged="CaptureGrid_SelectionChanged"
+                  GridLinesVisibility="Horizontal"
+                  HeadersVisibility="Column"
+                  CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Time" Binding="{Binding LocalTime}" Width="150" />
+                <DataGridTextColumn Header="Event" Binding="{Binding EventType}" Width="90" />
+                <DataGridTextColumn Header="Process" Binding="{Binding ProcessName}" Width="120" />
+                <DataGridTextColumn Header="Control Type" Binding="{Binding ControlType}" Width="120" />
+                <DataGridTextColumn Header="Automation Id" Binding="{Binding AutomationId}" Width="160" />
+                <DataGridTextColumn Header="Class" Binding="{Binding ClassName}" Width="120" />
+                <DataGridTextColumn Header="Name" Binding="{Binding ElementName}" Width="260" />
+                <DataGridTextColumn Header="Bounds" Binding="{Binding BoundingRectangle}" Width="180" />
+                <DataGridTextColumn Header="Window Title" Binding="{Binding WindowTitle}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Border Grid.Row="2" Margin="12,0,12,12" Background="White" BorderBrush="#CBD5E1" BorderThickness="1" Padding="10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Selected Element" FontWeight="SemiBold" Margin="0,0,0,8" />
+                    <TextBlock x:Name="SelectedNameText" TextWrapping="Wrap" />
+                    <TextBlock x:Name="SelectedMetaText" TextWrapping="Wrap" Foreground="#475569" Margin="0,6,0,0" />
+                    <TextBlock x:Name="SelectedBoundsText" TextWrapping="Wrap" Foreground="#475569" Margin="0,6,0,0" />
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Value / Help / Errors" FontWeight="SemiBold" Margin="0,0,0,8" />
+                    <TextBox x:Name="SelectedValueText"
+                             IsReadOnly="True"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"
+                             Height="108" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
